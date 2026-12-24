@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans, Source_Sans_3 } from "next/font/google";
+import { SwrProvider } from "@/components/providers/swr-provider";
+import { copy } from "@/lib/copy";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -18,8 +20,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "USAB",
-  description: "Sugdan natos pag-Usab.",
+  title: copy.brand.name,
+  description: copy.brand.tagline,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ceb"
       className={`${sourceSans.variable} ${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SwrProvider>{children}</SwrProvider>
+      </body>
     </html>
   );
 }
