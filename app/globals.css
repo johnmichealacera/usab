@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-usab-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-usab-heading);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,40 +49,59 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* Pitch colors sampled from the USAB app screenshots in SYCC-USAB.pptx.
+     Closest live visual reference:
+     https://usab-gallery-pilot.ranchukr28.chatgpt.site
+     Keep these aliases readable. Do not rename the shadcn tokens below.
+     Button, Card, and the other generated components read the shadcn names. */
+  --usab-deep-green: #0d4937;
+  --usab-lime: #b9ed35;
+  --usab-cream: #f6f4ec;
+  --usab-cream-card: #f5f3eb;
+  --usab-white: #ffffff;
+  --usab-mint: #eaf1e1;
+  --usab-ink: #14211d;
+  --usab-muted: #69766f;
+  --usab-border: #e4e0d5;
+  --usab-progress: #36c161;
+
+  /* shadcn tokens. Components use these names, not the aliases. */
+  --background: var(--usab-cream);
+  --foreground: var(--usab-ink);
+  --card: var(--usab-white);
+  --card-foreground: var(--usab-ink);
+  --popover: var(--usab-white);
+  --popover-foreground: var(--usab-ink);
+  --primary: var(--usab-lime);
+  --primary-foreground: var(--usab-deep-green);
+  --secondary: var(--usab-deep-green);
+  --secondary-foreground: var(--usab-white);
+  --muted: var(--usab-mint);
+  --muted-foreground: var(--usab-muted);
+  --accent: var(--usab-mint);
+  --accent-foreground: var(--usab-deep-green);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: var(--usab-border);
+  --input: var(--usab-border);
+  --ring: var(--usab-lime);
+  --chart-1: var(--usab-lime);
+  --chart-2: var(--usab-progress);
+  --chart-3: var(--usab-deep-green);
+  --chart-4: var(--usab-muted);
+  --chart-5: var(--usab-ink);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: var(--usab-cream-card);
+  --sidebar-foreground: var(--usab-ink);
+  --sidebar-primary: var(--usab-deep-green);
+  --sidebar-primary-foreground: var(--usab-white);
+  --sidebar-accent: var(--usab-mint);
+  --sidebar-accent-foreground: var(--usab-deep-green);
+  --sidebar-border: var(--usab-border);
+  --sidebar-ring: var(--usab-lime);
 }
 
+/* Dark mode is unused in USAB v1. The pitch screens are light.
+   Leave the generated shadcn dark tokens until a later theme pass. */
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -126,5 +145,13 @@
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
   }
 }
