@@ -1,13 +1,505 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
-  output   = "../lib/generated/prisma"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum UserRole {
+  MEMBER
+  PARTNER
+  COORDINATOR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum AffiliationType {
+  HOUSEHOLD
+  SCHOOL
+  BARANGAY
+  PARTNER
+}
+
+enum ConsentStatus {
+  NOT_REQUIRED
+  PENDING
+  GRANTED
+}
+
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ScanSource {
+  CAMERA
+  UPLOAD
+  GALLERY_FALLBACK
+}
+
+enum PagIlaReportStatus {
+  PENDING
+  CORRECTED
+  DISMISSED
+}
+
+enum CollectionStatus {
+  NORMAL
+  COLLECTING
+  FULL
+  OFFLINE
+}
+
+enum RecoveryPointMode {
+  DEMO
+  PILOT
+  FUTURE
+}
+
+enum MaterialBatchStatus {
+  LISTED
+  MATCHED
+  CONFIRMED
+  CLOSED
+}
+
+enum MaterialRequestStatus {
+  OPEN
+  FULFILLED
+  CLOSED
+}
+
+enum BungaSourceType {
+  DAY
+  MATCH
+  VOUCHER
+  ADMIN
+}
+
+enum VoucherRedemptionStatus {
+  PENDING
+  FULFILLED
+  CANCELLED
+}
+
+enum PulseKind {
+  STREAK
+  CLEANUP
+  RECOVERY
+  NOTICE
+}
+
+enum DuyogInterestStatus {
+  PENDING
+  ACKNOWLEDGED
+  CLOSED
+}
+
+model User {
+  id               String          @id @default(cuid())
+  email            String          @unique
+  passwordHash     String
+  name             String
+  role             UserRole        @default(MEMBER)
+  status           UserStatus      @default(ACTIVE)
+  affiliationType  AffiliationType
+  orgLabel         String?
+  avatarUrl        String?
+  birthYear        Int?
+  consentStatus    ConsentStatus   @default(NOT_REQUIRED)
+  streakDays       Int             @default(0)
+  freezeCount      Int             @default(2)
+  lastQualifyingOn DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  journeyProgress       JourneyProgress[]
+  daySubmissions        DaySubmission[]       @relation("DaySubmissionMember")
+  reviewedSubmissions   DaySubmission[]       @relation("DaySubmissionReviewer")
+  wasteScans            WasteScan[]
+  pagIlaReports         PagIlaReport[]
+  updatedRecoveryPoints RecoveryPoint[]       @relation("RecoveryPointUpdater")
+  materialBatches       MaterialBatch[]
+  materialRequests      MaterialRequest[]
+  confirmedMatches      MaterialMatch[]       @relation("MaterialMatchConfirmer")
+  bungaTransactions     BungaTransaction[]    @relation("BungaOwner")
+  createdBunga          BungaTransaction[]    @relation("BungaCreator")
+  voucherRedemptions    VoucherRedemption[]   @relation("VoucherRedeemer")
+  fulfilledRedemptions  VoucherRedemption[]   @relation("VoucherFulfiller")
+  pulsePosts            PulsePost[]
+  notifications         Notification[]
+  duyogInterests        DuyogInterest[]
+
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
+
+model Journey {
+  id        String   @id @default(cuid())
+  name      String
+  startsOn  DateTime
+  endsOn    DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  days     JourneyDay[]
+  progress JourneyProgress[]
+
+  @@map("journeys")
+}
+
+model JourneyDay {
+  id          String   @id @default(cuid())
+  journeyId   String
+  dayNumber   Int
+  title       String
+  instruction String
+  bungaReward Int      @default(10)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  journey     Journey         @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  submissions DaySubmission[]
+
+  @@unique([journeyId, dayNumber])
+  @@index([journeyId])
+  @@map("journey_days")
+}
+
+model JourneyProgress {
+  id             String   @id @default(cuid())
+  userId         String
+  journeyId      String
+  currentDay     Int      @default(1)
+  qualifyingDays Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  journey Journey @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, journeyId])
+  @@index([userId])
+  @@index([journeyId])
+  @@map("journey_progress")
+}
+
+model DaySubmission {
+  id           String           @id @default(cuid())
+  userId       String
+  journeyDayId String
+  photoUrl     String
+  note         String?
+  status       SubmissionStatus @default(PENDING)
+  reviewedById String?
+  reviewNote   String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  user       User       @relation("DaySubmissionMember", fields: [userId], references: [id], onDelete: Cascade)
+  journeyDay JourneyDay @relation(fields: [journeyDayId], references: [id], onDelete: Cascade)
+  reviewedBy User?      @relation("DaySubmissionReviewer", fields: [reviewedById], references: [id])
+
+  @@unique([userId, journeyDayId])
+  @@index([userId])
+  @@index([journeyDayId])
+  @@index([reviewedById])
+  @@index([status])
+  @@map("day_submissions")
+}
+
+model WasteCatalogItem {
+  id             String   @id @default(cuid())
+  itemName       String
+  resinCode      String
+  material       String
+  pathway        String
+  instructions   String
+  sampleImageUrl String?
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  scans WasteScan[]
+
+  @@index([active])
+  @@index([resinCode])
+  @@map("waste_catalog_items")
+}
+
+model WasteScan {
+  id              String     @id @default(cuid())
+  userId          String
+  imageUrl        String
+  catalogItemId   String?
+  recoveryPointId String?
+  modelName       String?
+  modelLabel      String?
+  confidence      Float?
+  source          ScanSource
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  catalogItem   WasteCatalogItem? @relation(fields: [catalogItemId], references: [id])
+  recoveryPoint RecoveryPoint?    @relation(fields: [recoveryPointId], references: [id])
+  reports       PagIlaReport[]
+
+  @@index([userId])
+  @@index([catalogItemId])
+  @@index([recoveryPointId])
+  @@map("waste_scans")
+}
+
+model PagIlaReport {
+  id            String             @id @default(cuid())
+  scanId        String
+  userId        String
+  suggestedItem String
+  note          String?
+  status        PagIlaReportStatus @default(PENDING)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  scan WasteScan @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([scanId])
+  @@index([userId])
+  @@index([status])
+  @@map("pag_ila_reports")
+}
+
+model RecoveryPoint {
+  id                 String             @id @default(cuid())
+  name               String
+  lat                Float
+  lng                Float
+  acceptedMaterials  String[]
+  fillPercent        Int                @default(0)
+  collectionStatus   CollectionStatus   @default(NORMAL)
+  mode               RecoveryPointMode
+  updatedById        String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  updatedBy User?       @relation("RecoveryPointUpdater", fields: [updatedById], references: [id])
+  scans     WasteScan[]
+
+  @@index([updatedById])
+  @@index([mode])
+  @@map("recovery_points")
+}
+
+model MaterialBatch {
+  id            String              @id @default(cuid())
+  sellerId      String
+  title         String
+  resinOrType   String
+  weightKg      Decimal             @db.Decimal(10, 2)
+  condition     String
+  locationLabel String
+  photoUrl      String
+  status        MaterialBatchStatus @default(LISTED)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  seller  User            @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  matches MaterialMatch[]
+
+  @@index([sellerId])
+  @@index([status])
+  @@map("material_batches")
+}
+
+model MaterialRequest {
+  id             String                @id @default(cuid())
+  partnerId      String
+  wantedMaterial String
+  remainingKg    Decimal               @db.Decimal(10, 2)
+  condition      String
+  status         MaterialRequestStatus @default(OPEN)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  partner User            @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  matches MaterialMatch[]
+
+  @@index([partnerId])
+  @@index([status])
+  @@map("material_requests")
+}
+
+model MaterialMatch {
+  id            String   @id @default(cuid())
+  batchId       String
+  requestId     String
+  confirmedKg   Decimal  @db.Decimal(10, 2)
+  confirmedById String
+  bungaAwarded  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  batch       MaterialBatch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  request     MaterialRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  confirmedBy User            @relation("MaterialMatchConfirmer", fields: [confirmedById], references: [id])
+
+  @@unique([batchId, requestId])
+  @@index([batchId])
+  @@index([requestId])
+  @@index([confirmedById])
+  @@map("material_matches")
+}
+
+model BungaTransaction {
+  id          String          @id @default(cuid())
+  userId      String
+  points      Int
+  reason      String
+  sourceType  BungaSourceType
+  sourceId    String?
+  createdById String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  user      User  @relation("BungaOwner", fields: [userId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("BungaCreator", fields: [createdById], references: [id])
+
+  @@index([userId])
+  @@index([createdById])
+  @@index([sourceType, sourceId])
+  @@map("bunga_transactions")
+}
+
+model BungaMilestone {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  dayThreshold Int      @unique
+  label        String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("bunga_milestones")
+}
+
+model Voucher {
+  id        String   @id @default(cuid())
+  name      String
+  cost      Int
+  stock     Int
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  redemptions VoucherRedemption[]
+
+  @@index([active])
+  @@map("vouchers")
+}
+
+model VoucherRedemption {
+  id            String                   @id @default(cuid())
+  userId        String
+  voucherId     String
+  status        VoucherRedemptionStatus  @default(PENDING)
+  fulfilledById String?
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+
+  user        User    @relation("VoucherRedeemer", fields: [userId], references: [id], onDelete: Cascade)
+  voucher     Voucher @relation(fields: [voucherId], references: [id])
+  fulfilledBy User?   @relation("VoucherFulfiller", fields: [fulfilledById], references: [id])
+
+  @@index([userId])
+  @@index([voucherId])
+  @@index([fulfilledById])
+  @@index([status])
+  @@map("voucher_redemptions")
+}
+
+model PulsePost {
+  id          String    @id @default(cuid())
+  title       String
+  body        String
+  kind        PulseKind
+  publishedAt DateTime
+  authorId    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author User? @relation(fields: [authorId], references: [id])
+
+  @@index([authorId])
+  @@index([publishedAt])
+  @@map("pulse_posts")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([readAt])
+  @@map("notifications")
+}
+
+model DuyogPath {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  body        String
+  consentNote String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  interests DuyogInterest[]
+
+  @@map("duyog_paths")
+}
+
+model DuyogInterest {
+  id        String              @id @default(cuid())
+  userId    String
+  pathId    String
+  note      String?
+  status    DuyogInterestStatus @default(PENDING)
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path DuyogPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pathId])
+  @@index([userId])
+  @@index([pathId])
+  @@index([status])
+  @@map("duyog_interests")
+}
+
+model PilotSetting {
+  id               String   @id @default(cuid())
+  scanPoints       Int
+  dailyScanCap     Int
+  defaultDayBunga  Int
+  maxMatchBunga    Int
+  freezeGrantLimit Int
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("pilot_settings")
 }
