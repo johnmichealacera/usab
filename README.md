@@ -46,6 +46,7 @@ It writes:
 
 - 6 users: Juan, household member, student, partner, coordinator, admin
 - 44 Uswag journey days, including Day 13 `Lainlaina og sakto`
+- Juan at Day 13 with 12 qualifying days and a 12-day streak
 - resin catalog
 - Smart Usabin #001 with `PET #1`, `PETE #1`, and `Flexible Plastic Film`
 - sample Merkado batches and partner requests
@@ -78,6 +79,7 @@ After `pnpm run db:seed`, the script fails if any of these are missing:
 - at least 6 users
 - 44 journey days
 - Day 13 title `Lainlaina og sakto`
+- Juan progress at Day 13 with 12 qualifying days
 - Smart Usabin #001 accepted materials `PET #1`, `PETE #1`, `Flexible Plastic Film`
 
 ## Database scripts
@@ -113,6 +115,14 @@ USAB-10 adds signed-in navigation.
 - Member phone nav uses Dugang in the top bar, same as admin, and lists every module
 - Partner phone nav uses Dugang in the top bar and lists only partner tools
 - Coordinator and admin shells show pending queue counts from the database
+
+## Member home
+
+USAB-12 fills `/home`.
+
+- Greeting, streak, Bunga, and unread counts come from the signed-in member
+- Day 13 `Lainlaina og sakto` is the demo challenge for Juan
+- Qualifying days, progress percent, and this week's counts are query results
 
 ## Profile and Pagpukaw
 

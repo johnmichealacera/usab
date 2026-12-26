@@ -665,8 +665,101 @@ async function main() {
     await db.pilotSetting.create({ data: settings });
   }
 
+  const manilaToday = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  const dayMs = 24 * 60 * 60 * 1000;
+  const todayStart = new Date(`${manilaToday}T08:00:00+08:00`);
+
+  await db.user.update({
+    where: { id: juan.id },
+    data: {
+      streakDays: 12,
+      lastQualifyingOn: new Date(todayStart.getTime() - dayMs),
+    },
+  });
+
+  const memberProgress = [
+    { userId: juan.id, currentDay: 13, qualifyingDays: 12 },
+    { userId: household.id, currentDay: 1, qualifyingDays: 0 },
+    { userId: student.id, currentDay: 1, qualifyingDays: 0 },
+  ];
+
+  for (const item of memberProgress) {
+    await db.journeyProgress.upsert({
+      where: {
+        userId_journeyId: { userId: item.userId, journeyId: journey.id },
+      },
+      update: {
+        currentDay: item.currentDay,
+        qualifyingDays: item.qualifyingDays,
+      },
+      create: {
+        userId: item.userId,
+        journeyId: journey.id,
+        currentDay: item.currentDay,
+        qualifyingDays: item.qualifyingDays,
+      },
+    });
+  }
+
+  const juanDays = await db.journeyDay.findMany({
+    where: { journeyId: journey.id, dayNumber: { lte: 12 } },
+    orderBy: { dayNumber: "asc" },
+    select: { id: true, dayNumber: true, bungaReward: true },
+  });
+
+  for (const day of juanDays) {
+    const createdAt = new Date(
+      todayStart.getTime() - (13 - day.dayNumber) * dayMs,
+    );
+    await db.daySubmission.upsert({
+      where: {
+        userId_journeyDayId: { userId: juan.id, journeyDayId: day.id },
+      },
+      update: {
+        photoUrl,
+        note: "Litrato sa seed.",
+        status: "APPROVED",
+        reviewedById: admin.id,
+        createdAt,
+      },
+      create: {
+        userId: juan.id,
+        journeyDayId: day.id,
+        photoUrl,
+        note: "Litrato sa seed.",
+        status: "APPROVED",
+        reviewedById: admin.id,
+        createdAt,
+      },
+    });
+    const existingBunga = await db.bungaTransaction.findFirst({
+      where: { userId: juan.id, sourceType: "DAY", sourceId: day.id },
+    });
+    if (!existingBunga) {
+      await db.bungaTransaction.create({
+        data: {
+          userId: juan.id,
+          points: day.bungaReward,
+          reason: "Kwalipikadong adlaw sa Uswag",
+          sourceType: "DAY",
+          sourceId: day.id,
+        },
+      });
+    }
+  }
+
   const day13 = await db.journeyDay.findFirst({
     where: { journeyId: journey.id, dayNumber: 13 },
+  });
+  const juanProgress = await db.journeyProgress.findUnique({
+    where: {
+      userId_journeyId: { userId: juan.id, journeyId: journey.id },
+    },
   });
   const bin = await db.recoveryPoint.findFirst({
     where: { name: "Smart Usabin #001" },
@@ -680,6 +773,9 @@ async function main() {
   if (dayCount !== 44) throw new Error("Journey days missing");
   if (day13?.title !== "Lainlaina og sakto") {
     throw new Error("Day 13 title is not Lainlaina og sakto");
+  }
+  if (juanProgress?.currentDay !== 13 || juanProgress.qualifyingDays !== 12) {
+    throw new Error("Juan Day 13 progress missing");
   }
   if (
     !bin ||
