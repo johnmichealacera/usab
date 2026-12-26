@@ -51,6 +51,7 @@ It writes:
 - sample Merkado batches and partner requests
 - Bunga milestones and vouchers
 - Duyog paths and Pagpukaw pulse posts
+- member notifications, including a streak update and a cleanup invite stored as Bisaya rows
 - pilot settings
 
 Passwords are hashed with bcryptjs cost 12.
@@ -112,6 +113,14 @@ USAB-10 adds signed-in navigation.
 - Member phone nav uses Dugang in the top bar, same as admin, and lists every module
 - Partner phone nav uses Dugang in the top bar and lists only partner tools
 - Coordinator and admin shells show pending queue counts from the database
+
+## Profile and Pagpukaw
+
+USAB-11 fills `/profile` and `/pagpukaw`.
+
+- Profile shows name, affiliation, avatar, consent, and sign out
+- Pagpukaw loads personal notifications and pulse posts from the database
+- Pulse hides a member name when consent is pending or the member opted out
 
 ## Auth API
 

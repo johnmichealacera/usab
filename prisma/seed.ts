@@ -252,7 +252,7 @@ async function main() {
     orgLabel: "Purok 2",
     passwordHash,
   });
-  await upsertUser({
+  const student = await upsertUser({
     email: "estudyante@usab.local",
     name: "Luis Estudyante",
     role: "MEMBER",
@@ -552,40 +552,99 @@ async function main() {
 
   const pulsePosts = [
     {
-      title: "Nagpadayon ang streak",
-      body: "Daghang miyembro ang mipadayon sa Uswag karong semanaha.",
+      title: "Nagpadayon ang Uswag",
+      body: "Si Juan mipadayon sa Uswag karong semanaha.",
       kind: "STREAK" as const,
+      authorId: juan.id,
     },
     {
-      title: "Cleanup sa barangay",
-      body: "Nahuman ang cleanup ug nahipos ang nalain nga materyales.",
+      title: "Padayon sa estudyante",
+      body: "Usa ka estudyante ang mipadayon sa Uswag.",
+      kind: "STREAK" as const,
+      authorId: student.id,
+    },
+    {
+      title: "Limpyo sa barangay",
+      body: "Nahuman ang limpyo ug nahipos ang nalain nga materyales.",
       kind: "CLEANUP" as const,
+      authorId: admin.id,
     },
     {
       title: "Nabawi sa Smart Usabin",
-      body: "Nadawat sa Smart Usabin #001 ang PET ug flexible film.",
+      body: "Nadawat sa Smart Usabin #001 ang PET ug nipis nga plastik.",
       kind: "RECOVERY" as const,
+      authorId: admin.id,
     },
     {
       title: "Pahibalo sa piloto",
-      body: "Padayon ang USAB pilot sa Socorro. Tan-awa ang Agihan para sa bin.",
+      body: "Padayon ang piloto sa USAB sa Socorro. Tan-awa ang Agihan para sa Smart Usabin.",
       kind: "NOTICE" as const,
+      authorId: admin.id,
     },
   ];
 
+  const legacyPulseTitles: Record<string, string> = {
+    "Nagpadayon ang Uswag": "Nagpadayon ang streak",
+    "Padayon sa estudyante": "Streak sa estudyante",
+    "Limpyo sa barangay": "Cleanup sa barangay",
+  };
+
   for (const post of pulsePosts) {
     const existing = await db.pulsePost.findFirst({
-      where: { title: post.title },
+      where: {
+        title: { in: [post.title, legacyPulseTitles[post.title]].filter(Boolean) },
+      },
     });
     const data = {
       ...post,
       publishedAt: new Date("2026-01-10T08:00:00.000Z"),
-      authorId: admin.id,
     };
     if (existing) {
       await db.pulsePost.update({ where: { id: existing.id }, data });
     } else {
       await db.pulsePost.create({ data });
+    }
+  }
+
+  const notifications = [
+    {
+      userId: juan.id,
+      title: "Misaka ang padayon",
+      body: "Misaka ang imong padayon human sa kwalipikadong adlaw.",
+    },
+    {
+      userId: juan.id,
+      title: "Imbitasyon sa limpyo",
+      body: "Adunay limpyo sa barangay. Tan-awa ang Duyog kon gusto kang moapil.",
+    },
+    {
+      userId: household.id,
+      title: "Misaka ang padayon",
+      body: "Misaka ang imong padayon human sa kwalipikadong adlaw.",
+    },
+  ];
+
+  const legacyNotificationTitles: Record<string, string> = {
+    "Misaka ang padayon": "Na-update ang streak",
+    "Imbitasyon sa limpyo": "Imbitasyon sa cleanup",
+  };
+
+  for (const item of notifications) {
+    const existing = await db.notification.findFirst({
+      where: {
+        userId: item.userId,
+        title: {
+          in: [item.title, legacyNotificationTitles[item.title]].filter(Boolean),
+        },
+      },
+    });
+    if (existing) {
+      await db.notification.update({
+        where: { id: existing.id },
+        data: { title: item.title, body: item.body, readAt: null },
+      });
+    } else {
+      await db.notification.create({ data: item });
     }
   }
 

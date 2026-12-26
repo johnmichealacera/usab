@@ -114,6 +114,7 @@ model User {
   avatarUrl        String?
   birthDate        DateTime?       @db.Date
   consentStatus    ConsentStatus   @default(NOT_REQUIRED)
+  hideRecognition  Boolean         @default(false)
   streakDays       Int             @default(0)
   freezeCount      Int             @default(2)
   lastQualifyingOn DateTime?
