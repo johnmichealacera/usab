@@ -62,28 +62,29 @@ const journeyDays: { title: string; instruction: string }[] = [
     instruction: "Ablihi ang Agihan ug tan-awa ang Smart Usabin.",
   },
   {
-    title: "Ipadayon ang streak",
-    instruction: "Buhata ang hagit karon aron magpadayon ang streak.",
+    title: "Ipadayon ang padayon",
+    instruction: "Buhata ang hagit karon aron magpadayon ang padayon.",
   },
   {
     title: "Lainlaina og sakto",
-    instruction: "Lainlaina ang basura og sakto: PET, HDPE, PP, papel, ug nahibilin.",
+    instruction:
+      "Lainlaina og sakto: lainlaina una ang PET, HDPE, PP, papel, ug nahibilin. Unya pamatud-i sa Pag-ila.",
   },
   {
     title: "I-uli ang botelya",
     instruction: "Ihipos ang PET botelya ug ayaw isagol sa ubang basura.",
   },
   {
-    title: "I-report kon sayop",
-    instruction: "Kon sayop ang resulta sa Pag-ila, i-report ang saktong ngalan.",
+    title: "Isumbong kon sayop",
+    instruction: "Kon sayop ang resulta sa Pag-ila, isumbong ang saktong ngalan.",
   },
   {
-    title: "Bantayi ang fill",
-    instruction: "Tan-awa ang fill sa Smart Usabin sa dili pa maghulog.",
+    title: "Bantayi ang puno",
+    instruction: "Tan-awa kon puno na ang Smart Usabin sa dili pa maghulog.",
   },
   {
     title: "Ayaw sunoga",
-    instruction: "Ayaw sunoga ang plastik. Ihatod kini sa recovery path.",
+    instruction: "Ayaw sunoga ang plastik. Ihatod kini sa hustong agihan.",
   },
   {
     title: "I-andam ang kilo",
@@ -94,16 +95,16 @@ const journeyDays: { title: string; instruction: string }[] = [
     instruction: "Dapita ang silingan sa usa ka gamay nga buhat sa USAB.",
   },
   {
-    title: "I-check ang voucher",
-    instruction: "Tan-awa ang Bunga ug ang voucher nga kaya nimong kuhaon.",
+    title: "Tan-awa ang Bunga",
+    instruction: "Tan-awa ang Bunga ug ang premyo nga kaya nimong kuhaon.",
   },
   {
-    title: "Basaha ang pulse",
+    title: "Basaha ang Pagpukaw",
     instruction: "Basaha ang Pagpukaw ug tan-awa ang epekto sa komunidad.",
   },
   {
     title: "Pilia ang Duyog",
-    instruction: "Pilia ang usa ka Duyog path ug basaha ang consent note.",
+    instruction: "Pilia ang usa ka Duyog nga dalan ug basaha ang pahibalo sa pagtugot.",
   },
   {
     title: "Hugasi og uga",
@@ -111,7 +112,7 @@ const journeyDays: { title: string; instruction: string }[] = [
   },
   {
     title: "Ibulag ang pelikula",
-    instruction: "Ibulag ang flexible plastic film gikan sa gahi nga plastik.",
+    instruction: "Ibulag ang nipis nga plastik gikan sa gahi nga plastik.",
   },
   {
     title: "Ihipos ang karton",
@@ -122,31 +123,31 @@ const journeyDays: { title: string; instruction: string }[] = [
     instruction: "I-scan ang laing butang ug sunda ang Bisaya nga instruksyon.",
   },
   {
-    title: "Tabangi sa cleanup",
-    instruction: "Apil o tabang sa gamay nga cleanup sa barangay o eskwelahan.",
+    title: "Tabangi sa paglimpyo",
+    instruction: "Apil o tabang sa gamay nga paglimpyo sa barangay o eskwelahan.",
   },
   {
     title: "Ilista sa Merkado",
-    instruction: "Kon naa kay igo nga kilo, pag-andam og listing sa Merkado.",
+    instruction: "Kon naa kay igo nga kilo, pag-andam og listahan sa Merkado.",
   },
   {
-    title: "Bantayi ang milestone",
-    instruction: "Tan-awa pila na ka qualifying days ang imong naabot.",
+    title: "Bantayi ang nahimo",
+    instruction: "Tan-awa pila na ka kwalipikadong adlaw ang imong naabot.",
   },
   {
     title: "Gamita ang freeze",
-    instruction: "Kon dili ka makasubmit, tan-awa kon naa pa kay freeze.",
+    instruction: "Kon dili ka makasubmit, tan-awa kon naa pa kay freeze sa padayon.",
   },
   {
-    title: "I-update ang profile",
-    instruction: "Tan-awa ang imong datos ug siguroha nga sakto ang affiliation.",
+    title: "Usba ang datos",
+    instruction: "Tan-awa ang imong datos ug siguroha nga sakto ang sakop.",
   },
   {
-    title: "Pangutana sa partner",
+    title: "Pangutana sa kasosyo",
     instruction: "Tan-awa unsa nga materyales ang gikinahanglan sa kasosyo.",
   },
   {
-    title: "Ihatod sa hustong bin",
+    title: "Ihatod sa Smart Usabin",
     instruction: "Ihatod ang gidawat nga materyales sa Smart Usabin.",
   },
   {
@@ -158,7 +159,7 @@ const journeyDays: { title: string; instruction: string }[] = [
     instruction: "Padayon hangtod sa adlaw 35 ug kompletoha ang hagit.",
   },
   {
-    title: "I-review ang loop",
+    title: "Tan-awa ang balik-balik",
     instruction: "Hinumdomi: buhat, subay, bawi, balik.",
   },
   {
@@ -166,20 +167,20 @@ const journeyDays: { title: string; instruction: string }[] = [
     instruction: "Andama ang nahibiling mga adlaw sa panaw.",
   },
   {
-    title: "I-share ang epekto",
+    title: "Ipakita ang epekto",
     instruction: "Tan-awa ang Pagpukaw ug i-istorya ang imong nabuhat kon tugotan.",
   },
   {
-    title: "Limpyo nga listing",
-    instruction: "Siguroha nga limpyo ug uga ang materyales sa listing.",
+    title: "Limpyo nga listahan",
+    instruction: "Siguroha nga limpyo ug uga ang materyales sa listahan.",
   },
   {
-    title: "Bantayi ang kg",
-    instruction: "I-check ang kilo sa batch ug sa request sa partner.",
+    title: "Bantayi ang kilo",
+    instruction: "Tan-awa ang kilo sa pundok ug sa hangyo sa kasosyo.",
   },
   {
-    title: "Tabangi ang bin",
-    instruction: "I-report sa coordinator kon puno na ang Smart Usabin.",
+    title: "Tabangi ang Smart Usabin",
+    instruction: "Isumbong sa koordineytor kon puno na ang Smart Usabin.",
   },
   {
     title: "Padayon hangtod 44",
@@ -187,7 +188,7 @@ const journeyDays: { title: string; instruction: string }[] = [
   },
   {
     title: "Usa na ka adlaw",
-    instruction: "Usa na lang ka adlaw. Kompletoha ang proof.",
+    instruction: "Usa na lang ka adlaw. Kompletoha ang litrato.",
   },
   {
     title: "Tibuok panaw",
@@ -678,6 +679,7 @@ async function main() {
     where: { id: juan.id },
     data: {
       streakDays: 12,
+      freezeCount: 2,
       lastQualifyingOn: new Date(todayStart.getTime() - dayMs),
     },
   });

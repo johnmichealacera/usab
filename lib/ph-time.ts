@@ -36,6 +36,16 @@ function addIsoDays(iso: string, days: number) {
   return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 }
 
+export function phAddIsoDays(iso: string, days: number) {
+  return addIsoDays(iso, days);
+}
+
+export function phDaysBetween(fromIso: string, toIso: string) {
+  const from = Date.parse(`${fromIso}T00:00:00Z`);
+  const to = Date.parse(`${toIso}T00:00:00Z`);
+  return Math.round((to - from) / 86_400_000);
+}
+
 export function phWeekBounds(now = new Date()) {
   const today = phTodayIsoDate(now);
   const weekday = new Intl.DateTimeFormat("en-US", {

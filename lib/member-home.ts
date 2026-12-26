@@ -1,9 +1,12 @@
 import { db } from "@/lib/db";
 import { phTodayIsoDate, phWeekBounds } from "@/lib/ph-time";
+import { evaluateStreakFreeze } from "@/lib/streak-freeze";
 
 const journeyLength = 44;
 
 export async function getMemberHome(userId: string) {
+  await evaluateStreakFreeze(userId);
+
   const [user, journey, unread, bunga] = await Promise.all([
     db.user.findUnique({
       where: { id: userId },

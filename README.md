@@ -124,6 +124,16 @@ USAB-12 fills `/home`.
 - Day 13 `Lainlaina og sakto` is the demo challenge for Juan
 - Qualifying days, progress percent, and this week's counts are query results
 
+## Uswag
+
+USAB-13 fills `/uswag`.
+
+- Days 1-44 show completed, current, and locked
+- Only the current day accepts a photo and optional note
+- A pending or approved day cannot be submitted again
+- Freeze count is shown and is not for sale
+- A missed Manila day uses a freeze or resets the streak on the next visit
+
 ## Profile and Pagpukaw
 
 USAB-11 fills `/profile` and `/pagpukaw`.
