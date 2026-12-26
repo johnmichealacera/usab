@@ -92,9 +92,18 @@ After `pnpm run db:seed`, the script fails if any of these are missing:
 
 Prisma config lives in `prisma7.config.ts`. Client output is `generated/prisma`.
 
+## Auth screens
+
+USAB-8 adds `/sign-in`, `/sign-up`, and role guards.
+
+- Guests who open `/home`, `/partner`, or `/admin` go to `/sign-in`
+- `MEMBER` and `PARTNER` use `/home`
+- `PARTNER` can open `/partner`
+- `COORDINATOR` and `ADMIN` use `/admin`
+
 ## Auth API
 
-USAB-7 adds credentials sign-in and member registration. Sign-in and sign-up screens are USAB-8.
+USAB-7 adds credentials sign-in and member registration.
 
 - NextAuth: `/api/auth/*`
 - Register: `POST /api/register`

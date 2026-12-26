@@ -1,6 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
-import { copy } from "@/lib/copy";
+import { SignUpForm } from "@/components/auth/sign-up-form";
 
 export default function Page() {
-  return <PlaceholderPage title={copy.nav.signUp} />;
+  return <SignUpForm />;
 }
