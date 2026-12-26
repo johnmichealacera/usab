@@ -201,7 +201,7 @@ async function upsertUser(input: {
   role: "MEMBER" | "PARTNER" | "COORDINATOR" | "ADMIN";
   affiliationType: "HOUSEHOLD" | "SCHOOL" | "BARANGAY" | "PARTNER";
   orgLabel: string;
-  birthYear?: number;
+  birthDate?: Date;
   consentStatus?: "NOT_REQUIRED" | "PENDING" | "GRANTED";
   passwordHash: string;
 }) {
@@ -212,7 +212,7 @@ async function upsertUser(input: {
       role: input.role,
       affiliationType: input.affiliationType,
       orgLabel: input.orgLabel,
-      birthYear: input.birthYear,
+      birthDate: input.birthDate,
       consentStatus: input.consentStatus ?? "NOT_REQUIRED",
       passwordHash: input.passwordHash,
     },
@@ -222,7 +222,7 @@ async function upsertUser(input: {
       role: input.role,
       affiliationType: input.affiliationType,
       orgLabel: input.orgLabel,
-      birthYear: input.birthYear,
+      birthDate: input.birthDate,
       consentStatus: input.consentStatus ?? "NOT_REQUIRED",
       passwordHash: input.passwordHash,
     },
@@ -258,7 +258,7 @@ async function main() {
     role: "MEMBER",
     affiliationType: "SCHOOL",
     orgLabel: "Socorro National High School",
-    birthYear: 2012,
+    birthDate: new Date("2012-06-15T00:00:00.000Z"),
     consentStatus: "PENDING",
     passwordHash,
   });

@@ -112,7 +112,7 @@ model User {
   affiliationType  AffiliationType
   orgLabel         String?
   avatarUrl        String?
-  birthYear        Int?
+  birthDate        DateTime?       @db.Date
   consentStatus    ConsentStatus   @default(NOT_REQUIRED)
   streakDays       Int             @default(0)
   freezeCount      Int             @default(2)

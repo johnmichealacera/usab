@@ -114,6 +114,16 @@ export const copy = {
     scanPath: "I-scan, i-ila, unya ihatod sa hustong agihan.",
     sortItRight: "Lainlaina og sakto",
   },
+  auth: {
+    invalidCredentials: "Sayop ang email o tinago nga pulong.",
+    suspended: "Gisuspinde kini nga account.",
+    emailTaken: "Gigamit na kini nga email.",
+    invalidInput: "Dili sakto ang datos. Tan-awa pag-usab.",
+    consentRequired: "Kinahanglan ang pagtugot sa ginikanan o eskwelahan kon ubos 18.",
+    birthDateRequired: "Kinahanglan ang petsa sa pagkatawo.",
+    unauthorized: "Kinahanglan mosulod una.",
+    forbidden: "Walay permiso niini nga buhat.",
+  },
 } as const;
 
 export const attestedCopy = [
@@ -148,4 +158,5 @@ export const copyNeedsReview = [
   "status",
   "role",
   "preview",
+  "auth",
 ] as const;

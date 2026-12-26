@@ -15,6 +15,8 @@ Fill `.env`:
 
 - `DATABASE_URL` — Neon pooled URL, used by the app
 - `DIRECT_URL` — Neon direct URL, used by Prisma CLI and seed
+- `NEXTAUTH_URL` — `http://localhost:3000` in local development
+- `NEXTAUTH_SECRET` — `openssl rand -base64 32`
 
 Then generate the client, apply migrations, and seed:
 
@@ -89,3 +91,26 @@ After `pnpm run db:seed`, the script fails if any of these are missing:
 | Apply existing migrations in production | `pnpm run db:deploy` |
 
 Prisma config lives in `prisma7.config.ts`. Client output is `generated/prisma`.
+
+## Auth API
+
+USAB-7 adds credentials sign-in and member registration. Sign-in and sign-up screens are USAB-8.
+
+- NextAuth: `/api/auth/*`
+- Register: `POST /api/register`
+
+Register body:
+
+```json
+{
+  "name": "Ana",
+  "email": "ana@example.com",
+  "password": "password12",
+  "affiliationType": "HOUSEHOLD",
+  "orgLabel": "Purok 2",
+  "birthDate": "2012-06-15",
+  "consentStatus": "GRANTED"
+}
+```
+
+`affiliationType` for register is `HOUSEHOLD`, `SCHOOL`, or `BARANGAY`. `birthDate` is `YYYY-MM-DD`. Members under 18 on that date must send `consentStatus` as `PENDING` or `GRANTED`.

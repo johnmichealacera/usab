@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans, Source_Sans_3 } from "next/font/google";
+import { AuthSessionProvider } from "@/components/providers/session-provider";
 import { SwrProvider } from "@/components/providers/swr-provider";
 import { copy } from "@/lib/copy";
 import "./globals.css";
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sourceSans.variable} ${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SwrProvider>{children}</SwrProvider>
+        <AuthSessionProvider>
+          <SwrProvider>{children}</SwrProvider>
+        </AuthSessionProvider>
       </body>
     </html>
   );
