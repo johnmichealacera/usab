@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# USAB
 
-## Getting Started
+Socorro circular-recovery app. Website copy is Bisaya. Code, routes, and database fields stay English.
 
-First, run the development server:
+Use **pnpm** only.
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill `.env`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `DATABASE_URL` — Neon pooled URL, used by the app
+- `DIRECT_URL` — Neon direct URL, used by Prisma CLI and seed
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then generate the client, apply migrations, and seed:
 
-## Learn More
+```bash
+pnpm run db:generate
+pnpm run db:migrate --name init
+pnpm run db:seed
+```
 
-To learn more about Next.js, take a look at the following resources:
+`db:migrate` is for local schema changes. After the first migration already exists, later runs can use a new `--name`. Do not use `db:deploy` for local first-time setup.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Start the app:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm run dev
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Seed
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`pnpm run db:seed` runs `prisma/seed.ts`.
+
+The seed is idempotent. You can run it more than once. It upserts demo rows instead of duplicating them.
+
+It writes:
+
+- 6 users: Juan, household member, student, partner, coordinator, admin
+- 44 Uswag journey days, including Day 13 `Lainlaina og sakto`
+- resin catalog
+- Smart Usabin #001 with `PET #1`, `PETE #1`, and `Flexible Plastic Film`
+- sample Merkado batches and partner requests
+- Bunga milestones and vouchers
+- Duyog paths and Pagpukaw pulse posts
+- pilot settings
+
+Passwords are hashed with bcryptjs cost 12.
+
+### Demo accounts
+
+All seeded users share this password: `usab1234`
+
+| Email | Role |
+| --- | --- |
+| `juan@usab.local` | MEMBER |
+| `panimalay@usab.local` | MEMBER |
+| `estudyante@usab.local` | MEMBER |
+| `partner@usab.local` | PARTNER |
+| `coordinator@usab.local` | COORDINATOR |
+| `admin@usab.local` | ADMIN |
+
+These accounts are for local demo only. Do not use them in production.
+
+### Seed checks
+
+After `pnpm run db:seed`, the script fails if any of these are missing:
+
+- at least 6 users
+- 44 journey days
+- Day 13 title `Lainlaina og sakto`
+- Smart Usabin #001 accepted materials `PET #1`, `PETE #1`, `Flexible Plastic Film`
+
+## Database scripts
+
+| Script | Command |
+| --- | --- |
+| Validate schema | `pnpm run db:validate` |
+| Generate client | `pnpm run db:generate` |
+| Local migrate | `pnpm run db:migrate --name <name>` |
+| Migration status | `pnpm run db:status` |
+| Seed | `pnpm run db:seed` |
+| Apply existing migrations in production | `pnpm run db:deploy` |
+
+Prisma config lives in `prisma7.config.ts`. Client output is `generated/prisma`.

@@ -11,11 +11,13 @@
     "db:generate": "prisma generate --config prisma7.config.ts",
     "db:migrate": "prisma migrate dev --config prisma7.config.ts",
     "db:status": "prisma migrate status --config prisma7.config.ts",
-    "db:deploy": "prisma migrate deploy --config prisma7.config.ts"
+    "db:deploy": "prisma migrate deploy --config prisma7.config.ts",
+    "db:seed": "prisma db seed --config prisma7.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@hookform/resolvers": "^7.0.26",
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
@@ -24,6 +26,7 @@
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "next-auth": "^4.24.15",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.94.0",
@@ -37,6 +40,7 @@
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^18.0.10",
@@ -44,6 +48,7 @@
     "eslint-config-next": "16.5.3",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.29.0"
