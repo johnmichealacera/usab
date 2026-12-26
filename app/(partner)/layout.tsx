@@ -1,6 +1,12 @@
 import { Suspense } from "react";
-import { RoleGuard } from "@/components/role-guard";
+import { PartnerShell } from "@/components/shell/partner-shell";
+import { requireRole } from "@/lib/require-role";
 import { copy } from "@/lib/copy";
+
+async function PartnerFrame({ children }: { children: React.ReactNode }) {
+  await requireRole(["PARTNER"]);
+  return <PartnerShell>{children}</PartnerShell>;
+}
 
 export default function PartnerLayout({
   children,
@@ -9,7 +15,7 @@ export default function PartnerLayout({
 }) {
   return (
     <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
-      <RoleGuard roles={["PARTNER"]}>{children}</RoleGuard>
+      <PartnerFrame>{children}</PartnerFrame>
     </Suspense>
   );
 }

@@ -101,9 +101,17 @@ USAB-9 adds the public `/` landing. Copy is Bisaya. The page opens with a stacke
 USAB-8 adds `/sign-in`, `/sign-up`, and role guards.
 
 - Guests who open `/home`, `/partner`, or `/admin` go to `/sign-in`
-- `MEMBER` and `PARTNER` use `/home`
-- `PARTNER` can open `/partner`
+- `MEMBER` uses `/home`
+- `PARTNER` uses `/partner`
 - `COORDINATOR` and `ADMIN` use `/admin`
+
+## Shells
+
+USAB-10 adds signed-in navigation.
+
+- Member phone nav uses Dugang in the top bar, same as admin, and lists every module
+- Partner phone nav uses Dugang in the top bar and lists only partner tools
+- Coordinator and admin shells show pending queue counts from the database
 
 ## Auth API
 

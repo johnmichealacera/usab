@@ -1,6 +1,18 @@
 import { Suspense } from "react";
-import { RoleGuard } from "@/components/role-guard";
+import { AdminShell } from "@/components/shell/admin-shell";
+import { requireRole } from "@/lib/require-role";
+import { getPendingCounts } from "@/lib/pending-counts";
 import { copy } from "@/lib/copy";
+
+async function AdminFrame({ children }: { children: React.ReactNode }) {
+  const session = await requireRole(["COORDINATOR", "ADMIN"]);
+  const counts = await getPendingCounts();
+  return (
+    <AdminShell role={session.user.role} counts={counts}>
+      {children}
+    </AdminShell>
+  );
+}
 
 export default function AdminLayout({
   children,
@@ -9,7 +21,7 @@ export default function AdminLayout({
 }) {
   return (
     <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
-      <RoleGuard roles={["COORDINATOR", "ADMIN"]}>{children}</RoleGuard>
+      <AdminFrame>{children}</AdminFrame>
     </Suspense>
   );
 }

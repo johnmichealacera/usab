@@ -50,6 +50,14 @@ export const copy = {
     signIn: "Sulod",
     signUp: "Pagparehistro",
     signOut: "Gawas",
+    more: "Dugang",
+  },
+  shell: {
+    queues: "Mga pila nga naghulat",
+    pending: "Naghulat",
+    partnerDesk: "Mga hangyo sa materyales",
+    openRequests: "Abli nga hangyo",
+    consent: "Pagtugot",
   },
   admin: {
     users: "Mga tiggamit",
@@ -202,6 +210,7 @@ export const copyNeedsReview = [
   "milestone.challengeComplete",
   "milestone.fullJourney",
   "nav",
+  "shell",
   "admin",
   "action",
   "field",
