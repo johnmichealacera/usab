@@ -92,6 +92,10 @@ After `pnpm run db:seed`, the script fails if any of these are missing:
 
 Prisma config lives in `prisma7.config.ts`. Client output is `generated/prisma`.
 
+## Landing
+
+USAB-9 adds the public `/` landing. Copy is Bisaya. The page opens with a stacked pitch hero, a live pilot strip, module stages, and impact numbers from the database.
+
 ## Auth screens
 
 USAB-8 adds `/sign-in`, `/sign-up`, and role guards.
