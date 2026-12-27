@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hash } from "bcryptjs";
 import { PrismaClient } from "../generated/prisma/client";
+import { journeyLength, journeyName, previousJourneyName } from "../lib/journey";
 
 const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 
@@ -164,7 +165,7 @@ const journeyDays: { title: string; instruction: string }[] = [
   },
   {
     title: "I-andam ang katapusan",
-    instruction: "Andama ang nahibiling mga adlaw sa panaw.",
+    instruction: "Andama ang nahibiling mga adlaw sa Uswag.",
   },
   {
     title: "Ipakita ang epekto",
@@ -184,14 +185,14 @@ const journeyDays: { title: string; instruction: string }[] = [
   },
   {
     title: "Padayon hangtod 44",
-    instruction: "Buhata ang hagit karon padulong sa tibuok panaw.",
+    instruction: "Buhata ang hagit karon padulong sa kompleto nga Uswag.",
   },
   {
     title: "Usa na ka adlaw",
     instruction: "Usa na lang ka adlaw. Kompletoha ang litrato.",
   },
   {
-    title: "Tibuok panaw",
+    title: "Kompleto ang Uswag",
     instruction: "Kompletoha ang ika-44 nga adlaw ug tan-awa ang imong Bunga.",
   },
 ];
@@ -231,8 +232,8 @@ async function upsertUser(input: {
 }
 
 async function main() {
-  if (journeyDays.length !== 44) {
-    throw new Error("Seed must include 44 journey days");
+  if (journeyDays.length !== journeyLength) {
+    throw new Error(`Seed must include ${journeyLength} journey days`);
   }
 
   const passwordHash = await hash(demoPassword, 12);
@@ -290,16 +291,16 @@ async function main() {
 
   const startsOn = new Date("2026-01-05T00:00:00.000Z");
   const endsOn = new Date("2026-02-17T00:00:00.000Z");
-  const existingJourney = await db.journey.findFirst({
-    where: { name: "Panaw sa Uswag" },
-  });
+  const existingJourney =
+    (await db.journey.findFirst({ where: { name: journeyName } })) ??
+    (await db.journey.findFirst({ where: { name: previousJourneyName } }));
   const journey = existingJourney
     ? await db.journey.update({
         where: { id: existingJourney.id },
-        data: { startsOn, endsOn },
+        data: { name: journeyName, startsOn, endsOn },
       })
     : await db.journey.create({
-        data: { name: "Panaw sa Uswag", startsOn, endsOn },
+        data: { name: journeyName, startsOn, endsOn },
       });
 
   for (const [index, day] of journeyDays.entries()) {
@@ -469,7 +470,7 @@ async function main() {
     { code: "NAGPADAYON", dayThreshold: 15, label: "Nagpadayon" },
     { code: "NAANDAN", dayThreshold: 30, label: "Naandan" },
     { code: "CHALLENGE_COMPLETE", dayThreshold: 35, label: "Nahuman ang hagit" },
-    { code: "FULL_JOURNEY", dayThreshold: 44, label: "Tibuok panaw" },
+    { code: "FULL_JOURNEY", dayThreshold: journeyLength, label: "Kompleto ang Uswag" },
   ];
 
   for (const milestone of milestones) {
@@ -772,7 +773,7 @@ async function main() {
   });
 
   if (userCount < 6) throw new Error("Seed users missing");
-  if (dayCount !== 44) throw new Error("Journey days missing");
+  if (dayCount !== journeyLength) throw new Error("Journey days missing");
   if (day13?.title !== "Lainlaina og sakto") {
     throw new Error("Day 13 title is not Lainlaina og sakto");
   }

@@ -1,8 +1,6 @@
 import { db } from "@/lib/db";
+import { journeyLength, journeyName } from "@/lib/journey";
 import { evaluateStreakFreeze } from "@/lib/streak-freeze";
-
-const journeyLength = 44;
-const journeyName = "Panaw sa Uswag";
 
 async function getJourney() {
   return db.journey.findFirst({

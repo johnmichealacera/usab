@@ -1,10 +1,8 @@
 import { db } from "@/lib/db";
 import { copy } from "@/lib/copy";
+import { journeyLength, journeyName } from "@/lib/journey";
 import { phTodayIsoDate } from "@/lib/ph-time";
 import { evaluateStreakFreeze } from "@/lib/streak-freeze";
-
-const journeyLength = 44;
-const journeyName = "Panaw sa Uswag";
 
 async function getJourney() {
   return db.journey.findFirst({

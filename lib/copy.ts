@@ -40,7 +40,7 @@ export const copy = {
     nagpadayon: "Nagpadayon",
     naandan: "Naandan",
     challengeComplete: "Nahuman ang hagit",
-    fullJourney: "Tibuok panaw",
+    fullJourney: "Kompleto ang Uswag",
   },
   nav: {
     home: "Panimalay",
@@ -166,7 +166,7 @@ export const copy = {
   },
   uswag: {
     lead: "Usa ka gamay nga buhat matag adlaw.",
-    calendar: "Mga adlaw sa panaw",
+    calendar: "Mga adlaw sa Uswag",
     locked: "Sirado pa",
     current: "Karon",
     done: "Nahuman",
@@ -221,7 +221,7 @@ export const copy = {
     acts: "Mga buhat",
     activeDays: "Aktibong adlaw",
     ready: "Andam",
-    noJourney: "Wala ka pay panaw sa Uswag.",
+    noJourney: "Wala ka pay Uswag.",
   },
   preview: {
     today: "Karon nga adlaw",

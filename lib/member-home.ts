@@ -1,8 +1,7 @@
 import { db } from "@/lib/db";
+import { journeyLength, journeyName } from "@/lib/journey";
 import { phTodayIsoDate, phWeekBounds } from "@/lib/ph-time";
 import { evaluateStreakFreeze } from "@/lib/streak-freeze";
-
-const journeyLength = 44;
 
 export async function getMemberHome(userId: string) {
   await evaluateStreakFreeze(userId);
@@ -13,7 +12,7 @@ export async function getMemberHome(userId: string) {
       select: { name: true, streakDays: true },
     }),
     db.journey.findFirst({
-      where: { name: "Panaw sa Uswag" },
+      where: { name: journeyName },
       select: { id: true },
     }),
     db.notification.count({
