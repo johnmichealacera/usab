@@ -134,6 +134,28 @@ USAB-13 fills `/uswag`.
 - Freeze count is shown and is not for sale
 - A missed Manila day uses a freeze or resets the streak on the next visit
 
+## Bunga
+
+USAB-15 fills `/bunga`.
+
+- Balance is the Bunga ledger sum
+- Milestone progress uses qualifying days
+- Members can redeem a voucher when balance and stock allow
+- Redeem holds Bunga and stock in one transaction and leaves the claim pending
+- The member sees the claim as waiting until pickup
+- Bunga is not cash. Vouchers are collected offline
+- The same member may hold more than one pending claim if balance and stock allow
+
+## Coordinator Bunga
+
+The pickup half of USAB-15 and USAB-16 fills `/admin/bunga`.
+
+- Coordinators see pending voucher claims
+- Gihatag marks the claim fulfilled after the offline handoff
+- Kanselahon returns Bunga and stock in one transaction
+- A member calling the review API gets 403
+- Voucher create/edit and manual Bunga adjustment stay on the rest of USAB-16
+
 ## Coordinator Uswag
 
 USAB-14 fills `/admin/uswag`.
