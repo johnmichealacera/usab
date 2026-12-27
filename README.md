@@ -124,6 +124,18 @@ USAB-12 fills `/home`.
 - Day 13 `Lainlaina og sakto` is the demo challenge for Juan
 - Qualifying days, progress percent, and this week's counts are query results
 
+## Uploads
+
+USAB-17 adds one signed-in upload path at `/api/upload`.
+
+- JPG, PNG, and WEBP are accepted
+- Other files are rejected
+- Cloudinary stores the file when the env keys are set
+- Missing Cloudinary keys save to `public/uploads`
+- Under-18 members with pending consent cannot upload
+- A guest upload returns 401
+- Upload errors and helper text are Bisaya
+
 ## Uswag
 
 USAB-13 fills `/uswag`.
@@ -166,6 +178,7 @@ USAB-14 fills `/admin/uswag`.
 - Approve adds a qualifying day, Bunga, streak, unlocks the next day, and notifies the member
 - Reject awards nothing, keeps the day open, and sends feedback
 - A coordinator may grant a freeze up to the plan limit
+- Reviewed photos stay in a paginated history
 - A member calling the approve API gets 403
 
 ## Profile and Pagpukaw

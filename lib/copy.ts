@@ -180,6 +180,7 @@ export const copy = {
     submitted: "Gisumite. Naghulat sa pagsusi.",
     alreadySubmitted: "Naa nay litrato niini nga adlaw.",
     photoRequired: "Kinahanglan ang litrato.",
+    photoHint: "JPG, PNG, o WEBP. 2 MB o ubos.",
     retry: "Gibalibaran ang miaging litrato. Sulayi pag-usab.",
   },
   uswagReview: {
@@ -203,6 +204,10 @@ export const copy = {
     freezeAtLimit: "Naabot na ang kinutoban sa freeze.",
     freezeTitle: "Nadugangan ang freeze",
     freezeBody: "Naa na kay freeze sa padayon:",
+    history: "Kasaysayan sa pagsusi",
+    emptyHistory: "Wala pay nasusi nga buhat.",
+    reviewedBy: "Gisusi ni",
+    page: "Panid",
   },
   bunga: {
     lead: "Ganti sa napamatud-an nga buhat. Dili kini kwarta.",
@@ -329,6 +334,14 @@ export const copy = {
     unauthorized: "Kinahanglan mosulod una.",
     forbidden: "Walay permiso niini nga buhat.",
   },
+  upload: {
+    missing: "Kinahanglan ang litrato.",
+    badType: "JPG, PNG, o WEBP ra ang litrato.",
+    tooBig: "Kinahanglan 2 MB o ubos ang litrato.",
+    needConsent: "Huwata ang pagtugot sa dili pa magbutang og litrato.",
+    failed: "Wala masulod ang litrato. Sulayi pag-usab.",
+    hint: "JPG, PNG, o WEBP. 2 MB o ubos.",
+  },
 } as const;
 
 export const attestedCopy = [
@@ -375,4 +388,5 @@ export const copyNeedsReview = [
   "preview",
   "landing",
   "auth",
+  "upload",
 ] as const;

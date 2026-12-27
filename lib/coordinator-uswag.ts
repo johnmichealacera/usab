@@ -29,6 +29,60 @@ function nextStreak(streakDays: number, lastQualifyingOn: Date | null) {
   return streakDays + 1;
 }
 
+const historyPageSize = 10;
+
+export async function getCoordinatorUswagHistory(rawPage: number) {
+  const journey = await getJourney();
+  if (!journey) {
+    return { items: [], page: 1, pages: 1, total: 0 };
+  }
+
+  const where = {
+    status: { in: ["APPROVED" as const, "REJECTED" as const] },
+    journeyDay: { journeyId: journey.id },
+  };
+  const total = await db.daySubmission.count({ where });
+  const pages = Math.max(1, Math.ceil(total / historyPageSize));
+  const page =
+    Number.isInteger(rawPage) && rawPage > 0 ? Math.min(rawPage, pages) : 1;
+
+  const rows = await db.daySubmission.findMany({
+    where,
+    orderBy: { updatedAt: "desc" },
+    skip: (page - 1) * historyPageSize,
+    take: historyPageSize,
+    select: {
+      id: true,
+      photoUrl: true,
+      note: true,
+      reviewNote: true,
+      status: true,
+      updatedAt: true,
+      user: { select: { name: true } },
+      reviewedBy: { select: { name: true } },
+      journeyDay: { select: { dayNumber: true, title: true } },
+    },
+  });
+
+  return {
+    items: rows.map((row) => ({
+      id: row.id,
+      photoUrl: row.photoUrl,
+      note: row.note,
+      reviewNote: row.reviewNote,
+      status: row.status === "REJECTED" ? ("REJECTED" as const) : ("APPROVED" as const),
+      reviewedAt: row.updatedAt.toISOString(),
+      memberName: row.user.name,
+      reviewerName: row.reviewedBy?.name ?? null,
+      dayNumber: row.journeyDay.dayNumber,
+      title: row.journeyDay.title,
+    })),
+    page,
+    pages,
+    total,
+  };
+}
+
 export async function getCoordinatorUswag() {
   const [{ freezeGrantLimit }, journey] = await Promise.all([
     getFreezeGrantLimit(),

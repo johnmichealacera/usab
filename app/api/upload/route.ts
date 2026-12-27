@@ -1,29 +1,31 @@
 import { NextResponse } from "next/server";
-import { requireMemberApi } from "@/lib/api-member";
 import { copy } from "@/lib/copy";
-import { db } from "@/lib/db";
-import { isAllowedImage, saveImage } from "@/lib/save-image";
+import { imageProblem, saveImage } from "@/lib/save-image";
+import { requireUploadApi } from "@/lib/upload-access";
 
 export async function POST(request: Request) {
-  const auth = await requireMemberApi();
+  const auth = await requireUploadApi();
   if (auth.error) return auth.error;
 
   const formData = await request.formData();
   const file = formData.get("file");
 
-  if (!(file instanceof File) || !isAllowedImage(file)) {
-    return NextResponse.json({ error: copy.auth.invalidInput }, { status: 400 });
+  if (!(file instanceof File)) {
+    return NextResponse.json({ error: copy.upload.missing }, { status: 400 });
+  }
+
+  const problem = imageProblem(file);
+  if (problem === "type") {
+    return NextResponse.json({ error: copy.upload.badType }, { status: 400 });
+  }
+  if (problem === "size") {
+    return NextResponse.json({ error: copy.upload.tooBig }, { status: 400 });
   }
 
   const url = await saveImage(file, auth.session.user.id);
   if (!url) {
-    return NextResponse.json({ error: copy.state.error }, { status: 500 });
+    return NextResponse.json({ error: copy.upload.failed }, { status: 500 });
   }
-
-  await db.user.update({
-    where: { id: auth.session.user.id },
-    data: { avatarUrl: url },
-  });
 
   return NextResponse.json({ url });
 }

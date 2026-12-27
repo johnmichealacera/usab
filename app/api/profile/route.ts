@@ -3,12 +3,21 @@ import { z } from "zod";
 import { requireMemberApi } from "@/lib/api-member";
 import { copy } from "@/lib/copy";
 import { db } from "@/lib/db";
+import { isStoredImageUrl } from "@/lib/save-image";
 
-const profileSchema = z.object({
-  name: z.string().trim().min(1),
-  orgLabel: z.string().trim().max(80).optional(),
-  hideRecognition: z.boolean(),
-});
+const profileSchema = z
+  .object({
+    name: z.string().trim().min(1).optional(),
+    orgLabel: z.string().trim().max(80).optional(),
+    hideRecognition: z.boolean().optional(),
+    avatarUrl: z.string().trim().min(1).optional(),
+  })
+  .refine(
+    (value) =>
+      value.name !== undefined ||
+      value.hideRecognition !== undefined ||
+      value.avatarUrl !== undefined,
+  );
 
 const profileSelect = {
   name: true,
@@ -43,12 +52,23 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: copy.auth.invalidInput }, { status: 400 });
   }
 
+  if (parsed.data.avatarUrl && !isStoredImageUrl(parsed.data.avatarUrl)) {
+    return NextResponse.json({ error: copy.upload.failed }, { status: 400 });
+  }
+
   const profile = await db.user.update({
     where: { id: auth.session.user.id },
     data: {
-      name: parsed.data.name,
-      orgLabel: parsed.data.orgLabel || null,
-      hideRecognition: parsed.data.hideRecognition,
+      ...(parsed.data.name !== undefined ? { name: parsed.data.name } : {}),
+      ...(parsed.data.orgLabel !== undefined
+        ? { orgLabel: parsed.data.orgLabel || null }
+        : {}),
+      ...(parsed.data.hideRecognition !== undefined
+        ? { hideRecognition: parsed.data.hideRecognition }
+        : {}),
+      ...(parsed.data.avatarUrl !== undefined
+        ? { avatarUrl: parsed.data.avatarUrl }
+        : {}),
     },
     select: profileSelect,
   });

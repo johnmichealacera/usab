@@ -2,9 +2,20 @@ import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+const maxBytes = 2_000_000;
+
+export function imageProblem(file: File) {
+  if (!allowedTypes.has(file.type)) return "type" as const;
+  if (file.size > maxBytes) return "size" as const;
+  return null;
+}
 
 export function isAllowedImage(file: File) {
-  return allowedTypes.has(file.type) && file.size <= 2_000_000;
+  return imageProblem(file) === null;
+}
+
+export function isStoredImageUrl(url: string) {
+  return url.startsWith("/uploads/") || url.startsWith("https://res.cloudinary.com/");
 }
 
 export async function saveImage(file: File, ownerId: string) {

@@ -34,19 +34,55 @@ type QueueData = {
   }[];
 };
 
+type HistoryData = {
+  items: {
+    id: string;
+    photoUrl: string;
+    note: string | null;
+    reviewNote: string | null;
+    status: "APPROVED" | "REJECTED";
+    reviewedAt: string;
+    memberName: string;
+    reviewerName: string | null;
+    dayNumber: number;
+    title: string;
+  }[];
+  page: number;
+  pages: number;
+  total: number;
+};
+
 async function fetchQueue(url: string) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(copy.state.error);
   return (await res.json()) as QueueData;
 }
 
+async function fetchHistory(url: string) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(copy.state.error);
+  return (await res.json()) as HistoryData;
+}
+
 function isQueueData(payload: QueueData | { error?: string }): payload is QueueData {
   return "pending" in payload;
 }
 
+const historyStatus = {
+  APPROVED: copy.status.approved,
+  REJECTED: copy.status.rejected,
+} as const;
+
 export function UswagReview() {
   const router = useRouter();
   const { data, error, isLoading, mutate } = useSWR("/api/admin/uswag", fetchQueue);
+  const [page, setPage] = useState(1);
+  const {
+    data: history,
+    error: historyError,
+    isLoading: historyLoading,
+    mutate: mutateHistory,
+  } = useSWR(`/api/admin/uswag/history?page=${page}`, fetchHistory);
   const [rejectId, setRejectId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -94,6 +130,8 @@ export function UswagReview() {
     if (ok) {
       setRejectId(null);
       setFeedback("");
+      setPage(1);
+      await mutateHistory();
     }
   }
 
@@ -233,6 +271,91 @@ export function UswagReview() {
               </li>
             ))}
           </ul>
+        )}
+      </section>
+
+      <section className="grid gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-xl font-semibold tracking-tight text-secondary">
+            {copy.uswagReview.history}
+          </h2>
+          {history ? (
+            <p className="text-sm text-muted-foreground">{history.total}</p>
+          ) : null}
+        </div>
+
+        {historyLoading ? (
+          <LoadingState className="text-muted-foreground" />
+        ) : historyError || !history ? (
+          <p className="text-destructive">{copy.state.error}</p>
+        ) : history.items.length === 0 ? (
+          <p className="rounded-[1.5rem] border border-dashed border-border/70 bg-muted/30 px-5 py-8 text-muted-foreground">
+            {copy.uswagReview.emptyHistory}
+          </p>
+        ) : (
+          <>
+            <ul className="grid gap-3">
+              {history.items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex items-start gap-4 rounded-[1.5rem] bg-card px-4 py-3 shadow-[0_18px_50px_rgb(13_73_55/0.06)] ring-1 ring-black/5"
+                >
+                  {/* Local and Cloudinary URLs both land here. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.photoUrl}
+                    alt=""
+                    className="size-16 shrink-0 rounded-2xl bg-muted object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium text-secondary">
+                      {item.memberName}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {copy.home.day} {item.dayNumber}: {item.title}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {phFormatDateTime(item.reviewedAt)}
+                    </p>
+                    {item.reviewerName ? (
+                      <p className="text-sm text-muted-foreground">
+                        {copy.uswagReview.reviewedBy} {item.reviewerName}
+                      </p>
+                    ) : null}
+                    {item.reviewNote ? (
+                      <p className="mt-2 text-sm text-secondary">{item.reviewNote}</p>
+                    ) : null}
+                  </div>
+                  <p className="shrink-0 text-sm font-medium text-secondary">
+                    {historyStatus[item.status]}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            {history.pages > 1 ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Button
+                  variant="outline"
+                  className="h-10 rounded-full px-4"
+                  disabled={history.page <= 1}
+                  onClick={() => setPage(history.page - 1)}
+                >
+                  {copy.action.back}
+                </Button>
+                <p className="text-sm text-muted-foreground">
+                  {copy.uswagReview.page} {history.page} / {history.pages}
+                </p>
+                <Button
+                  variant="outline"
+                  className="h-10 rounded-full px-4"
+                  disabled={history.page >= history.pages}
+                  onClick={() => setPage(history.page + 1)}
+                >
+                  {copy.action.next}
+                </Button>
+              </div>
+            ) : null}
+          </>
         )}
       </section>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { LoadingState } from "@/components/loading-state";
@@ -38,6 +38,7 @@ type UswagData = {
     status: SubmissionStatus;
     photoUrl: string;
     note: string | null;
+    reviewNote: string | null;
     createdAt: string;
   }[];
 };
@@ -62,7 +63,23 @@ export function UswagJourney() {
   const { data, error, isLoading, mutate } = useSWR("/api/uswag", fetchUswag);
   const [note, setNote] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const previewRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    };
+  }, []);
+
+  function setPhoto(next: File | null) {
+    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    const url = next ? URL.createObjectURL(next) : null;
+    previewRef.current = url;
+    setFile(next);
+    setPreviewUrl(url);
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -91,7 +108,7 @@ export function UswagJourney() {
       return;
     }
 
-    setFile(null);
+    setPhoto(null);
     setNote("");
     await mutate(payload, { revalidate: false });
     toast.success(copy.uswag.submitted);
@@ -183,7 +200,7 @@ export function UswagJourney() {
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   className="sr-only"
-                  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                  onChange={(event) => setPhoto(event.target.files?.[0] ?? null)}
                 />
                 <Button
                   type="button"
@@ -193,6 +210,15 @@ export function UswagJourney() {
                 >
                   {file ? file.name : copy.action.upload}
                 </Button>
+                {previewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={previewUrl}
+                    alt=""
+                    className="max-h-48 rounded-[1.25rem] object-cover"
+                  />
+                ) : null}
+                <p className="text-sm text-white/70">{copy.upload.hint}</p>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="uswag-note" className="text-white">
@@ -265,7 +291,7 @@ export function UswagJourney() {
             {data.recent.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center gap-4 rounded-[1.5rem] bg-card px-4 py-3 shadow-[0_18px_50px_rgb(13_73_55/0.06)] ring-1 ring-black/5"
+                className="flex items-start gap-4 rounded-[1.5rem] bg-card px-4 py-3 shadow-[0_18px_50px_rgb(13_73_55/0.06)] ring-1 ring-black/5"
               >
                 {/* Local and Cloudinary URLs both land here. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -281,6 +307,11 @@ export function UswagJourney() {
                   <p className="text-sm text-muted-foreground">
                     {phFormatDateTime(item.createdAt)}
                   </p>
+                  {item.status === "REJECTED" ? (
+                    <p className="mt-1 text-sm text-secondary">
+                      {item.reviewNote ?? copy.uswag.retry}
+                    </p>
+                  ) : null}
                 </div>
                 <p className="text-sm font-medium text-secondary">
                   {statusLabel[item.status]}

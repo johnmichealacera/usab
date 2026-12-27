@@ -91,6 +91,7 @@ export async function getMemberUswag(userId: string) {
       status: row.status,
       photoUrl: row.photoUrl,
       note: row.note,
+      reviewNote: row.reviewNote,
       createdAt: row.createdAt.toISOString(),
     })),
   };

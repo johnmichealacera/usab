@@ -85,8 +85,20 @@ export function ProfileForm() {
     const body = new FormData();
     body.append("file", file);
     const res = await fetch("/api/upload", { method: "POST", body });
-    if (!res.ok) {
-      toast.error(copy.state.error);
+    const payload = (await res.json().catch(() => null)) as
+      | { url?: string; error?: string }
+      | null;
+    if (!res.ok || !payload?.url) {
+      toast.error(payload?.error ?? copy.upload.failed);
+      return;
+    }
+    const saved = await fetch("/api/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ avatarUrl: payload.url }),
+    });
+    if (!saved.ok) {
+      toast.error(copy.upload.failed);
       return;
     }
     await mutate();
@@ -127,6 +139,7 @@ export function ProfileForm() {
           >
             {copy.action.upload}
           </Button>
+          <p className="text-sm text-muted-foreground">{copy.upload.hint}</p>
         </div>
       </section>
 

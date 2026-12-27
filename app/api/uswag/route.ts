@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { requireMemberApi } from "@/lib/api-member";
 import { copy } from "@/lib/copy";
 import { getMemberUswag, submitMemberDay } from "@/lib/member-uswag";
-import { isAllowedImage, saveImage } from "@/lib/save-image";
+import { imageProblem, saveImage } from "@/lib/save-image";
+import { requireUploadApi } from "@/lib/upload-access";
 
 export async function GET() {
   const auth = await requireMemberApi();
@@ -20,6 +21,9 @@ export async function POST(request: Request) {
   const auth = await requireMemberApi();
   if (auth.error) return auth.error;
 
+  const upload = await requireUploadApi();
+  if (upload.error) return upload.error;
+
   const formData = await request.formData();
   const file = formData.get("file");
   const noteValue = formData.get("note");
@@ -28,13 +32,21 @@ export async function POST(request: Request) {
       ? noteValue.trim().slice(0, 280)
       : null;
 
-  if (!(file instanceof File) || !isAllowedImage(file)) {
+  if (!(file instanceof File)) {
     return NextResponse.json({ error: copy.uswag.photoRequired }, { status: 400 });
+  }
+
+  const problem = imageProblem(file);
+  if (problem === "type") {
+    return NextResponse.json({ error: copy.upload.badType }, { status: 400 });
+  }
+  if (problem === "size") {
+    return NextResponse.json({ error: copy.upload.tooBig }, { status: 400 });
   }
 
   const photoUrl = await saveImage(file, auth.session.user.id);
   if (!photoUrl) {
-    return NextResponse.json({ error: copy.state.error }, { status: 500 });
+    return NextResponse.json({ error: copy.upload.failed }, { status: 500 });
   }
 
   const result = await submitMemberDay({
