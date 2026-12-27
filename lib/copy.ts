@@ -43,7 +43,7 @@ export const copy = {
     fullJourney: "Kompleto ang Uswag",
   },
   nav: {
-    home: "Panimalay",
+    home: "Home",
     profile: "Akong datos",
     partner: "Kasosyo",
     admin: "Tigdumala",
@@ -65,7 +65,7 @@ export const copy = {
     settings: "Mga kahikayan",
   },
   action: {
-    save: "Tipigi",
+    save: "I-save",
     cancel: "Kanselahon",
     submit: "Isumite",
     approve: "Dawata",
@@ -114,7 +114,7 @@ export const copy = {
     loading: "Padayon, gamay nalang",
     empty: "Wala pay sulod.",
     error: "Dunay sayop. Sulayi pag-usab.",
-    saving: "Gitipigan…",
+    saving: "Gina-save…",
     submitting: "Gisumite…",
   },
   status: {
@@ -139,7 +139,7 @@ export const copy = {
     hideRecognition: "Tagoa ang akong ngalan sa publikong pag-ila.",
     hideRecognitionHint:
       "Kon naka-on kini, o kon naghulat pa ang pagtugot, dili makita ang imong ngalan sa Pagpukaw.",
-    saved: "Natipigan ang datos.",
+    saved: "Gi-save ang datos.",
     avatarUpdated: "Nabag-o ang litrato.",
   },
   pagpukaw: {
@@ -230,7 +230,7 @@ export const copy = {
     refundReason: "Gibalik nga voucher:",
   },
   bungaReview: {
-    lead: "Ihatag ang voucher human makuha kini sa miyembro.",
+    lead: "Ihatag ang voucher, usba ang katalogo, ug usba ang Bunga sa miyembro.",
     queue: "Naghulat nga voucher",
     empty: "Wala pay voucher nga naghulat.",
     fulfill: "Gihatag",
@@ -240,6 +240,23 @@ export const copy = {
     fulfilledTitle: "Gihatag na ang imong voucher",
     cancelledTitle: "Gikanselar ang imong voucher",
     cancelledBody: "Gibalik ang Bunga sa imong ledger.",
+    catalog: "Mga voucher",
+    catalogLead: "Usba ang ngalan, kantidad sa Bunga, ug nahibilin.",
+    newVoucher: "Bag-ong voucher",
+    cost: "Kantidad sa Bunga",
+    created: "Nadugang ang voucher.",
+    saved: "Gi-save ang voucher.",
+    adjust: "Usba ang Bunga sa miyembro",
+    adjustLead: "Pilia ang miyembro. Dili kini maaplikar sa imong kaugalingon.",
+    member: "Miyembro",
+    points: "Bunga",
+    reason: "Rason",
+    memberRequired: "Pilia ang miyembro.",
+    reasonRequired: "Kinahanglan ang rason.",
+    adjusted: "Nabag-o ang Bunga.",
+    notMember: "Pilia ang miyembro. Dili ang tigdumala.",
+    belowZero: "Dili mahimong ubos sa zero ang Bunga.",
+    adjustedTitle: "Nabag-o ang imong Bunga",
   },
   home: {
     streak: "Adlaw nga padayon",

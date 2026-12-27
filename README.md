@@ -148,13 +148,15 @@ USAB-15 fills `/bunga`.
 
 ## Coordinator Bunga
 
-The pickup half of USAB-15 and USAB-16 fills `/admin/bunga`.
+USAB-16 fills `/admin/bunga`.
 
 - Coordinators see pending voucher claims
 - Gihatag marks the claim fulfilled after the offline handoff
 - Kanselahon returns Bunga and stock in one transaction
+- Coordinators can create and edit voucher name, cost, and stock
+- A manual Bunga adjustment needs a chosen member and a reason
+- The member list excludes coordinators, and the API rejects a non-member target
 - A member calling the review API gets 403
-- Voucher create/edit and manual Bunga adjustment stay on the rest of USAB-16
 
 ## Coordinator Uswag
 
