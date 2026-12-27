@@ -1,8 +1,8 @@
 import { Suspense } from "react";
+import { LoadingState } from "@/components/loading-state";
 import { AdminShell } from "@/components/shell/admin-shell";
 import { requireRole } from "@/lib/require-role";
 import { getPendingCounts } from "@/lib/pending-counts";
-import { copy } from "@/lib/copy";
 
 async function AdminFrame({ children }: { children: React.ReactNode }) {
   const session = await requireRole(["COORDINATOR", "ADMIN"]);
@@ -20,7 +20,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
+    <Suspense fallback={<LoadingState className="p-6" />}>
       <AdminFrame>{children}</AdminFrame>
     </Suspense>
   );

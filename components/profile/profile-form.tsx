@@ -9,6 +9,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { LoadingState } from "@/components/loading-state";
 import { SignOutButton } from "@/components/shell/sign-out-button";
 import { copy } from "@/lib/copy";
 
@@ -92,12 +93,12 @@ export function ProfileForm() {
     toast.success(copy.profile.avatarUpdated);
   }
 
-  if (isLoading) return <p className="text-muted-foreground">{copy.state.loading}</p>;
+  if (isLoading) return <LoadingState className="text-muted-foreground" />;
   if (error || !data) return <p className="text-destructive">{copy.state.error}</p>;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
-      <section className="rounded-[2rem] bg-card p-6 shadow-[0_18px_50px_rgb(13_73_55_/_0.08)] ring-1 ring-black/5">
+      <section className="rounded-[2rem] bg-card p-6 shadow-[0_18px_50px_rgb(13_73_55/0.08)] ring-1 ring-black/5">
         <div className="mx-auto flex size-28 items-center justify-center overflow-hidden rounded-[1.75rem] bg-muted">
           {data.avatarUrl ? (
             // Local and Cloudinary URLs both land here.
@@ -130,7 +131,7 @@ export function ProfileForm() {
       </section>
 
       <form
-        className="grid gap-5 rounded-[2rem] bg-card p-6 shadow-[0_18px_50px_rgb(13_73_55_/_0.08)] ring-1 ring-black/5 sm:p-8"
+        className="grid gap-5 rounded-[2rem] bg-card p-6 shadow-[0_18px_50px_rgb(13_73_55/0.08)] ring-1 ring-black/5 sm:p-8"
         onSubmit={form.handleSubmit(onSubmit)}
       >
         <div className="grid gap-2">

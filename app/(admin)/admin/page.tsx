@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { LoadingState } from "@/components/loading-state";
 import { copy } from "@/lib/copy";
 import { getAuthSession } from "@/lib/auth";
 import { getPendingCounts } from "@/lib/pending-counts";
@@ -29,7 +30,7 @@ async function AdminHome() {
           <Link
             key={queue.href}
             href={queue.href}
-            className="flex min-h-72 flex-col justify-between rounded-[2rem] bg-card p-7 shadow-[0_18px_50px_rgb(13_73_55_/_0.08)] ring-1 ring-black/5 sm:p-8"
+            className="flex min-h-72 flex-col justify-between rounded-[2rem] bg-card p-7 shadow-[0_18px_50px_rgb(13_73_55/0.08)] ring-1 ring-black/5 sm:p-8"
           >
             <p className="text-lg font-medium text-muted-foreground">{queue.label}</p>
             <div>
@@ -47,7 +48,7 @@ async function AdminHome() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
+    <Suspense fallback={<LoadingState className="p-6" />}>
       <AdminHome />
     </Suspense>
   );

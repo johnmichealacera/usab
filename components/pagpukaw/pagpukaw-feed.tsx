@@ -2,6 +2,7 @@
 
 import { toast } from "sonner";
 import useSWR from "swr";
+import { LoadingState } from "@/components/loading-state";
 import { Button } from "@/components/ui/button";
 import { copy } from "@/lib/copy";
 import { phFormatDateTime } from "@/lib/ph-time";
@@ -63,7 +64,7 @@ export function PagpukawFeed() {
   }
 
   if (notifications.isLoading || pulse.isLoading) {
-    return <p className="text-muted-foreground">{copy.state.loading}</p>;
+    return <LoadingState className="text-muted-foreground" />;
   }
 
   if (notifications.error || pulse.error || !notifications.data || !pulse.data) {
@@ -96,7 +97,7 @@ export function PagpukawFeed() {
           notifications.data.notifications.map((item) => (
             <article
               key={item.id}
-              className="rounded-[1.5rem] bg-card p-5 shadow-[0_18px_50px_rgb(13_73_55_/_0.06)] ring-1 ring-black/5"
+              className="rounded-[1.5rem] bg-card p-5 shadow-[0_18px_50px_rgb(13_73_55/0.06)] ring-1 ring-black/5"
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-semibold text-secondary">{item.title}</h3>
@@ -137,7 +138,7 @@ export function PagpukawFeed() {
           pulse.data.map((post) => (
             <article
               key={post.id}
-              className="rounded-[1.5rem] bg-card p-5 shadow-[0_18px_50px_rgb(13_73_55_/_0.06)] ring-1 ring-black/5"
+              className="rounded-[1.5rem] bg-card p-5 shadow-[0_18px_50px_rgb(13_73_55/0.06)] ring-1 ring-black/5"
             >
               <p className="text-sm font-medium text-secondary">{kindLabel[post.kind]}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight">{post.title}</h3>

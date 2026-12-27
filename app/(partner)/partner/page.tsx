@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LoadingState } from "@/components/loading-state";
 import { copy } from "@/lib/copy";
 import { getAuthSession } from "@/lib/auth";
 import { getPartnerOpenRequests } from "@/lib/pending-counts";
@@ -27,7 +28,7 @@ async function PartnerDesk() {
 
 export default function Page() {
   return (
-    <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
+    <Suspense fallback={<LoadingState className="p-6" />}>
       <PartnerDesk />
     </Suspense>
   );

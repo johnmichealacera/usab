@@ -44,10 +44,17 @@ export function SignInForm() {
     });
 
     if (result?.error) {
+      const knownErrors = new Set<string>([
+        copy.auth.invalidCredentials,
+        copy.auth.suspended,
+        copy.state.error,
+      ]);
       setFormError(
         result.error === "CredentialsSignin"
           ? copy.auth.invalidCredentials
-          : result.error,
+          : knownErrors.has(result.error)
+            ? result.error
+            : copy.state.error,
       );
       return;
     }

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
+import { LoadingState } from "@/components/loading-state";
 import { PartnerShell } from "@/components/shell/partner-shell";
 import { requireRole } from "@/lib/require-role";
-import { copy } from "@/lib/copy";
 
 async function PartnerFrame({ children }: { children: React.ReactNode }) {
   await requireRole(["PARTNER"]);
@@ -14,7 +14,7 @@ export default function PartnerLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
+    <Suspense fallback={<LoadingState className="p-6" />}>
       <PartnerFrame>{children}</PartnerFrame>
     </Suspense>
   );

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { LoadingState } from "@/components/loading-state";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { copy } from "@/lib/copy";
@@ -96,7 +97,7 @@ export function UswagJourney() {
     toast.success(copy.uswag.submitted);
   }
 
-  if (isLoading) return <p className="text-muted-foreground">{copy.state.loading}</p>;
+  if (isLoading) return <LoadingState className="text-muted-foreground" />;
   if (error || !data) return <p className="text-destructive">{copy.state.error}</p>;
 
   return (

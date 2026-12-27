@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAuthSession } from "@/lib/auth";
-import { copy } from "@/lib/copy";
+import { LoadingState } from "@/components/loading-state";
 import { homePathForRole } from "@/lib/home-path";
 
 async function GuestOnly({ children }: { children: React.ReactNode }) {
@@ -30,7 +30,7 @@ export default function AuthLayout({
         aria-hidden
       />
       <div className="relative w-full max-w-md">
-        <Suspense fallback={<p>{copy.state.loading}</p>}>
+        <Suspense fallback={<LoadingState />}>
           <GuestOnly>{children}</GuestOnly>
         </Suspense>
       </div>

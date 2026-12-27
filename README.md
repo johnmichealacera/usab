@@ -134,6 +134,16 @@ USAB-13 fills `/uswag`.
 - Freeze count is shown and is not for sale
 - A missed Manila day uses a freeze or resets the streak on the next visit
 
+## Coordinator Uswag
+
+USAB-14 fills `/admin/uswag`.
+
+- Coordinators see pending day photos
+- Approve adds a qualifying day, Bunga, streak, unlocks the next day, and notifies the member
+- Reject awards nothing, keeps the day open, and sends feedback
+- A coordinator may grant a freeze up to the plan limit
+- A member calling the approve API gets 403
+
 ## Profile and Pagpukaw
 
 USAB-11 fills `/profile` and `/pagpukaw`.

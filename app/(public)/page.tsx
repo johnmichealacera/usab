@@ -10,6 +10,7 @@ import {
   Repeat,
   ScanLine,
 } from "lucide-react";
+import { LoadingState } from "@/components/loading-state";
 import { buttonVariants } from "@/components/ui/button";
 import { copy } from "@/lib/copy";
 import { getLandingStats } from "@/lib/landing-stats";
@@ -288,7 +289,7 @@ export default function Page() {
       <div className="relative z-10 mx-auto -mt-16 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="landing-rise-late rounded-[2rem] bg-background/90 p-3 shadow-[0_24px_80px_rgb(13_73_55/0.16)] ring-1 ring-black/5 backdrop-blur-sm sm:p-4">
           <Suspense
-            fallback={<p className="p-6 text-muted-foreground">{copy.state.loading}</p>}
+            fallback={<LoadingState className="p-6 text-muted-foreground" />}
           >
             <PilotStrip />
           </Suspense>
@@ -348,7 +349,7 @@ export default function Page() {
             <p className="text-lg text-muted-foreground">{copy.landing.modulesLead}</p>
           </div>
           <Suspense
-            fallback={<p className="text-muted-foreground">{copy.state.loading}</p>}
+            fallback={<LoadingState className="text-muted-foreground" />}
           >
             <CoreStages />
           </Suspense>
@@ -377,7 +378,7 @@ export default function Page() {
             <h2 className="landing-display text-5xl sm:text-6xl">{copy.landing.impactTitle}</h2>
             <p className="text-lg text-white/70">{copy.landing.impactLead}</p>
           </div>
-          <Suspense fallback={<p className="text-white/70">{copy.state.loading}</p>}>
+          <Suspense fallback={<LoadingState className="text-white/70" />}>
             <LandingStats />
           </Suspense>
         </div>

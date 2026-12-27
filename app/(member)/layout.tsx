@@ -1,7 +1,7 @@
 import { Suspense } from "react";
+import { LoadingState } from "@/components/loading-state";
 import { MemberShell } from "@/components/shell/member-shell";
 import { requireRole } from "@/lib/require-role";
-import { copy } from "@/lib/copy";
 
 async function MemberFrame({ children }: { children: React.ReactNode }) {
   await requireRole(["MEMBER"]);
@@ -14,7 +14,7 @@ export default function MemberLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense fallback={<p className="p-6">{copy.state.loading}</p>}>
+    <Suspense fallback={<LoadingState className="p-6" />}>
       <MemberFrame>{children}</MemberFrame>
     </Suspense>
   );

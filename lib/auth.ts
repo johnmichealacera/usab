@@ -26,7 +26,12 @@ export const authOptions: NextAuthOptions = {
           throw new Error(copy.auth.invalidCredentials);
         }
 
-        const user = await db.user.findUnique({ where: { email } });
+        let user;
+        try {
+          user = await db.user.findUnique({ where: { email } });
+        } catch {
+          throw new Error(copy.state.error);
+        }
         if (!user) {
           throw new Error(copy.auth.invalidCredentials);
         }
