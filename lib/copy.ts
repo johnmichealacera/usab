@@ -13,9 +13,9 @@ export const copy = {
   loop: {
     act: "buhat",
     track: "subay",
-    recover: "bawi",
-    repeat: "balik",
-    phrase: "buhat → subay → bawi → balik",
+    recover: "kolektaha",
+    repeat: "balika",
+    phrase: "buhat → subay → kolektaha → balika",
   },
   module: {
     uswag: "Uswag",
@@ -29,7 +29,7 @@ export const copy = {
   moduleHint: {
     uswag: "Tukora ang batasan.",
     pagIla: "I-scan. Ilha. Hibaloa asa kini paingon.",
-    agihan: "Pangitaa ang agihan sa pagbawi.",
+    agihan: "Pangitaa ang agihan sa pagkolekta.",
     merkado: "Ikonektar ang materyales sa nanginahanglan.",
     bunga: "Ganti sa napamatud-an nga buhat.",
     pagpukaw: "Ipakita ang epekto.",
@@ -155,7 +155,7 @@ export const copy = {
     hiddenRecognition: "Miyembro sa USAB",
     streak: "Padayon",
     cleanup: "Limpyo",
-    recovery: "Pagbawi",
+    recovery: "Kolekta",
     notice: "Pahibalo",
   },
   role: {
@@ -285,7 +285,7 @@ export const copy = {
   preview: {
     today: "Karon nga adlaw",
     dailyHabit: "Usa ka gamay nga buhat matag adlaw.",
-    loopLine: "Buhata, subaya, bawion, balik.",
+    loopLine: "Buhata, subaya, kolektahon, balika.",
     scanPath: "I-scan, i-ila, unya ihatod sa hustong agihan.",
     sortItRight: "Lainlaina og sakto",
   },
@@ -293,11 +293,11 @@ export const copy = {
     place: "Socorro, Surigao del Norte",
     journeyDays: "44 ka adlaw",
     loopTitle: "Ang adlaw-adlaw nga sistema",
-    loopLead: "Buhata, subaya, bawion, balik.",
+    loopLead: "Buhata, subaya, kolektahon, balika.",
     loopActHint: "Usa ka gamay nga buhat.",
     loopTrackHint: "Tan-awa ang pag-uswag.",
     loopRecoverHint: "Ihatod sa hustong agihan.",
-    loopRepeatHint: "Balika matag adlaw.",
+    loopRepeatHint: "Padayuna kini matag adlaw.",
     problemTitle: "Ang problema",
     problemLead: "Dili lang basura ang problema. Batasan kini.",
     problemHabit: "Lisod ang paghimo og maayong habit.",

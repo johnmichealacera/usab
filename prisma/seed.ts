@@ -55,8 +55,8 @@ const journeyDays: { title: string; instruction: string }[] = [
     instruction: "Limpyohi ang gamay nga bahin sa palibot ug kuhaa og litrato.",
   },
   {
-    title: "Ilista ang nabawi",
-    instruction: "Ilista ang nabawi nga materyales kon andam na sa Merkado.",
+    title: "Ilista ang nakolekta",
+    instruction: "Ilista ang nakolekta nga materyales kon andam na sa Merkado.",
   },
   {
     title: "Tan-awa ang Agihan",
@@ -161,7 +161,7 @@ const journeyDays: { title: string; instruction: string }[] = [
   },
   {
     title: "Tan-awa ang balik-balik",
-    instruction: "Hinumdomi: buhat, subay, bawi, balik.",
+    instruction: "Hinumdomi: buhat, subay, kolektaha, balika.",
   },
   {
     title: "I-andam ang katapusan",
@@ -572,7 +572,7 @@ async function main() {
       authorId: admin.id,
     },
     {
-      title: "Nabawi sa Smart Usabin",
+      title: "Nakolekta sa Smart Usabin",
       body: "Nadawat sa Smart Usabin #001 ang PET ug nipis nga plastik.",
       kind: "RECOVERY" as const,
       authorId: admin.id,
